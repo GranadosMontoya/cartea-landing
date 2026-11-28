@@ -1,0 +1,11 @@
+services:
+  landing:
+    build: .
+    container_name: cartea-landing
+    restart: unless-stopped
+    networks:
+      - proxy_network
+
+networks:
+  proxy_network:
+    external: true
