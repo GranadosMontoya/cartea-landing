@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b110d">
-  <title>Cartea | Crea tu menú digital y recibe pedidos por WhatsApp</title>
-  <meta name="description" content="Con Cartea, los dueños de restaurantes y negocios de comida crean su menú digital en minutos y reciben pedidos directos por WhatsApp sin comisiones.">
+  <title>Cartea | Menú y carta digital con pedidos por WhatsApp</title>
+  <meta name="description" content="Menú digital para restaurantes en Colombia: tus clientes arman el pedido y te llega por WhatsApp, sin comisiones. 15 días de prueba gratis.">
   <link rel="canonical" href="https://cartea.online/">
 
   <!-- Íconos de la pestaña -->
@@ -30,6 +30,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .trial-note { margin-top: 12px; font-size: .9rem; opacity: .8; }
+    .faq { padding: 48px 0; }
+    .faq details { padding: 16px 0; border-bottom: 1px solid rgba(128,128,128,.3); }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq details p { margin: 8px 0 0; }
+    .order { padding: 72px 0; background: #f1e8de; }
+    .order-grid { display: grid; gap: 40px; align-items: center; }
+    .order h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: 14px; }
+    .order-copy > p { color: var(--muted); margin-bottom: 20px; }
+    .order-copy ul { list-style: none; }
+    .order-copy li { padding: 12px 0; border-top: 1px solid #d9ccbf; font-weight: 700; }
+    .chat { width: 100%; max-width: 360px; justify-self: center; border-radius: 24px; overflow: hidden; background: #efe7dd; box-shadow: 0 24px 50px rgba(27,17,13,.25); }
+    .chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #075e54; color: #fff; font-weight: 700; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #f28a2e; color: #2a1204; }
+    .chat-body { padding: 24px 14px 32px; }
+    .bubble { margin-left: auto; max-width: 92%; background: #d9fdd3; color: #111b21; padding: 14px 14px 8px; border-radius: 14px 2px 14px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-size: .95rem; }
+    .bubble p + p { margin-top: 10px; }
+    .bubble .time { text-align: right; font-size: .7rem; color: #54656f; margin-top: 4px; }
+    @media (min-width: 860px) { .order-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+    .faq h2 { font-family: var(--font-display); margin-bottom: 12px; }
+    .order h2 { text-align: center; margin-bottom: 36px; }
+    .order h3 { text-align: center; margin-bottom: 14px; }
+    .order-grid { align-items: start; }
+    .msg { width: fit-content; max-width: 85%; margin-bottom: 8px; padding: 8px 12px; border-radius: 2px 12px 12px 12px; background: #fff; color: #111b21; font-size: .95rem; }
+    .msg.mine { margin-left: auto; border-radius: 12px 2px 12px 12px; background: #d9fdd3; }
+    .pending { margin-top: 16px; text-align: center; color: var(--muted); font-size: .85rem; }
+    .order .chat-body { min-height: 420px; background-color: #efe7dd; background-image: radial-gradient(#d8ccbd 1px, transparent 1px); background-size: 16px 16px; }
+    .order .chat { margin: 0 auto; }
+    .msg small { margin-left: 8px; font-size: .68rem; color: #667781; }
+    .tag { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
+    .tag.bad { background: #fde3e1; color: #9f1c13; }
+    .tag.good { background: #d9f2e1; color: #11613a; }
+    .pending { width: fit-content; margin: 16px 0 0; padding: 6px 12px; background: #fff; border-radius: 12px; font-style: italic; }
+    .msg.reply { margin-top: 14px; }
+    .order { background: radial-gradient(circle at 15% 10%, #ea580c, transparent 55%), linear-gradient(160deg, #c2410c, #9a3412); color: #fff; }
+    .order { background: #eef6f1; color: var(--text); }
+    .order .bubble { margin: 0 auto 0 0; background: #fff; border-radius: 2px 14px 14px 14px; }
+    .order { background: #f8fbf9; }
+    .order .chat-body { height: 440px; min-height: 0; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: none; }
+    .msg.hide, .bubble.hide { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .chat-body > * { animation: pop .35s ease; }
+      @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+    }
+  </style>
 </head>
 <body>
 
@@ -52,7 +98,7 @@
             <a class="btn btn-primary" href="https://wa.me/573003422996?text=Hola%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20una%20carta%20digital%20para%20mi%20negocio.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20funciona%3F">Escríbeme por WhatsApp</a>
             <a class="btn btn-outline" href="https://menu.cartea.online/alitas-doradas/">Ver demo</a>
           </div>
-          <p class="trial-note" style="margin-top: 12px; font-size: 0.9rem; opacity: 0.8;">
+          <p class="trial-note">
             Obtén <strong>15 días de prueba gratis</strong> con tu propio menú. Sin compromisos.
           </p>
         </div>
@@ -90,13 +136,63 @@
       </div>
     </section>
 
+    <section class="order">
+      <div class="container">
+        <h2>Del chat eterno a un solo mensaje</h2>
+        <div class="order-grid">
+          <div>
+            <h3><span class="tag bad">Antes: 18 mensajes y 28 minutos</span></h3>
+            <div class="chat">
+              <div class="chat-head"><span class="avatar">L</span> Laura</div>
+              <div class="chat-body">
+                <p class="msg">Buenas, ¿qué tienen? <small>7:30</small></p>
+                <p class="msg mine">Alitas y combos 😊 <small>7:34</small></p>
+                <p class="msg">¿Me mandas la carta? <small>7:35</small></p>
+                <p class="msg mine">Ya te la busco <small>7:37</small></p>
+                <p class="msg mine">📷 carta_nueva_FINAL.jpg <small>7:38</small></p>
+                <p class="msg">No se ve bien 😅 ¿cuánto valen las BBQ? <small>7:39</small></p>
+                <p class="msg mine">¿De cuántas las quieres? <small>7:41</small></p>
+                <p class="msg">¿De cuántas hay? <small>7:41</small></p>
+                <p class="msg mine">De 6, 12 y 24 <small>7:43</small></p>
+                <p class="msg">De 12. ¿Hacen domicilio? <small>7:44</small></p>
+                <p class="msg mine">Sí, ¿me regalas la dirección? <small>7:46</small></p>
+                <p class="msg">Calle 123 <small>7:47</small></p>
+                <p class="msg">¿Cuánto sería todo? <small>7:49</small></p>
+                <p class="msg mine">$32.500 <small>7:52</small></p>
+                <p class="msg mine">¿Cómo vas a pagar? <small>7:52</small></p>
+                <p class="msg">Efectivo, ¿tienen cambio de $50.000? <small>7:55</small></p>
+                <p class="msg mine">Sí señora. ¿A nombre de quién? <small>7:57</small></p>
+                <p class="msg">Laura <small>7:58</small></p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3><span class="tag good">Con Cartea: 1 mensaje completo</span></h3>
+            <div class="chat" role="img" aria-label="Ejemplo de pedido por WhatsApp: 12 alitas BBQ a domicilio, total $32.500, pago en efectivo. El local confirma que ya lo está preparando.">
+          <div class="chat-head" aria-hidden="true"><span class="avatar">L</span> Laura</div>
+          <div class="chat-body" aria-hidden="true">
+            <div class="bubble">
+              <p><b>🧾 Nuevo pedido</b></p>
+              <p>1 x Alitas BBQ (x12): $32.500</p>
+              <p>🛵 Domicilio<br>👤 Laura<br>📍 Calle 123<br>💵 Efectivo, con $50.000</p>
+              <p><b>Total: $32.500</b></p>
+              <p class="time">7:32 p. m.</p>
+            </div>
+            <p class="msg mine reply">¡Listo, Laura! 🔥 Ya lo estamos preparando. Gracias por tu pedido 🙌 <small>7:33</small></p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="how">
       <div class="container">
         <h2>¿Cómo funciona?</h2>
         <ol class="steps">
           <li>
-            <h3>Creamos tu cuenta y tu carta</h3>
-            <p>Registramos tu negocio, sube tus platos, precios y fotos, y ajusta los detalles a tu marca.</p>
+            <h3>Creo tu cuenta y tu carta</h3>
+            <p>Registro tu negocio, subo tus platos, precios y fotos, y ajusto los detalles a tu marca.</p>
           </li>
           <li>
             <h3>Comparte tu enlace</h3>
@@ -107,6 +203,24 @@
             <p>Cada orden llega organizada directo a tu WhatsApp, lista para preparar y despachar.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container">
+        <h2>Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Mis clientes necesitan descargar una app?</summary>
+          <p>No. Abren el enlace de tu menú en el navegador y envían el pedido por WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Cobran comisión por pedido?</summary>
+          <p>No. Los pedidos llegan directo a tu WhatsApp, sin comisiones.</p>
+        </details>
+        <details>
+          <summary>¿Puedo probarlo antes?</summary>
+          <p>Sí, tienes 15 días de prueba gratis con tu propio menú.</p>
+        </details>
       </div>
     </section>
 
@@ -125,6 +239,30 @@
       <p>© 2026 Cartea. Menús digitales para restaurantes.</p>
     </div>
   </footer>
+
+  <script>
+    const chats = document.querySelectorAll('.order .chat');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+      const watcher = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          watcher.unobserve(entry.target);
+          const body = entry.target.querySelector('.chat-body');
+          const items = [...body.children];
+          const wait = items.length > 5 ? 900 : 1600;
+          items.forEach((item, i) => setTimeout(() => {
+            item.classList.remove('hide');
+            body.scrollTop = body.scrollHeight;
+          }, wait * (i + 1)));
+        });
+      }, { threshold: 0.4 });
+      chats.forEach((chat) => {
+        chat.querySelectorAll('.chat-body > *').forEach((item) => item.classList.add('hide'));
+        watcher.observe(chat);
+      });
+    }
+  </script>
 
 </body>
 </html>
